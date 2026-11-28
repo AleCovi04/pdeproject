@@ -2,6 +2,7 @@
 
 Tick items as they are completed (the `/journal` skill does it for you).
 Each item = one branch = one Pull Request.
+Each item follows **Learn → Check → Note → Build → Review**: `/learn <topic>` first, with notes in `docs/math/`, then code.
 
 ## Milestones
 

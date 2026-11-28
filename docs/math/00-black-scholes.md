@@ -2,6 +2,12 @@
 
 > Write this yourself, in your own words. Claude's `math-reviewer` agent can check it.
 
+## 0. Intuition
+TODO(human), in your own words:
+- What is a European call / put? Write their payoffs at $T$.
+- What do $S, K, T, r, \sigma$ mean? Which one can't be observed directly?
+- Why does a higher $\sigma$ make the call more valuable?
+
 ## 1. Model
 Under the risk-neutral measure $\mathbb{Q}$:
 $$dS_t = r S_t\,dt + \sigma S_t\,dW_t^{\mathbb{Q}}$$

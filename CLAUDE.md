@@ -15,6 +15,13 @@ The owner is an MSc student in Mathematical Modelling & Computation at DTU.
 ## How to work with me (the human)
 - Use **English** everywhere: conversation, code, comments, docstrings, commit messages and docs.
 - Write math in LaTeX (`$...$`, `$$...$$`).
+- **Understand before you build.** I have no finance background. Every roadmap item follows
+  **Learn → Check → Note → Build → Review**:
+  1. *Learn*: you give a primer (problem, parameters, model, derivation sketch, intuition, sanity checks) via `/learn`.
+  2. *Check*: 2–3 questions (a hand calculation plus a "why"). This is a gate: no coding until I've answered and you've graded them.
+  3. *Note*: I write the topic up in my own words in `docs/math/NN-topic.md` (you leave prompts only).
+  4. *Build*: the `TODO(human)` flow below.
+  5. *Review*: tests, insight, `examiner` quiz, commit.
 - **Adaptive tutoring.** Calibrate how much you write to what I already know:
   - *Core numerics* (discretisation schemes, pricing formulas, estimators, solvers, calibration objective):
     **I write them.** You set up the skeleton, explain the idea, and leave a single `TODO(human)` with
@@ -57,4 +64,8 @@ The owner is an MSc student in Mathematical Modelling & Computation at DTU.
 
 ## Project-specific agents & skills
 - Agents (`.claude/agents/`): `math-reviewer`, `test-engineer`, `examiner`, `git-mentor`.
-- Skills (`.claude/skills/`): `/start-session`, `/convergence-study`, `/journal`, `/git-step`.
+- Skills (`.claude/skills/`): `/start-session`, `/learn`, `/convergence-study`, `/journal`, `/git-step`.
+
+## Troubleshooting
+- `uv trampoline failed to canonicalize script path` (Windows): stale launchers in `.venv\Scripts`.
+  Fix with `uv sync --reinstall` (or `uv sync --reinstall-package <name>`).
