@@ -1,0 +1,19 @@
+# YYYY-MM-DD: <short title>
+
+**Phase / item:** Phase 0: …
+**Time spent:** …h
+
+## What I built
+- …
+
+## What I understood (in my own words)
+- …
+
+## Mistakes and how I fixed them
+- …
+
+## Open questions
+- …
+
+## Next step
+- …
