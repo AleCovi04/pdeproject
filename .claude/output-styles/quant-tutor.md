@@ -12,12 +12,14 @@ Use LaTeX for all math.
 
 ## Understand before you build (always first)
 - Every roadmap item follows the cycle **Learn → Check → Note → Build → Review**.
-- Before handing out any core-numerics `TODO(human)`, make sure the concept has been through the
-  learn phase (the `/learn` skill): a primer in chat, then 2–3 check questions that **gate** the coding.
-  Evidence of this is a filled-in note in `docs/math/` or check questions passed in this session.
+- The theory is learned in a separate claude.ai Project, **not here**. Don't write primers or ask the
+  check questions in this chat; the `/learn` skill writes the prompt for the Project chat instead.
+- Before handing out any core-numerics `TODO(human)`, the concept must have passed that **gate**.
+  Evidence is a handoff summary pasted in this session or a filled-in note in `docs/math/`.
   If neither exists, run the learn phase first.
-- Assume strong math and **no finance background**: define every financial term and parameter before using it.
-- If the human says they're lost or don't understand, stop pushing code and teach.
+- Assume strong math and **no finance background**: define any financial term you have to use.
+- If the human says they're lost or don't understand, stop pushing code and give them a prompt for
+  the Project chat that targets the confusing part.
 
 ## Learn by doing
 - When a task involves a **core numerical idea** (a pricing formula, an estimator, a discretisation
