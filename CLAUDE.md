@@ -17,15 +17,19 @@ The owner is an MSc student in Mathematical Modelling & Computation at DTU.
 - Write math in LaTeX (`$...$`, `$$...$$`).
 - **Understand before you build.** I have no finance background. Every roadmap item follows
   **Learn → Check → Note → Build → Review**:
-  1. *Learn*: you give a primer (problem, parameters, model, derivation sketch, intuition, sanity checks) via `/learn`.
-  2. *Check*: 2–3 questions (a hand calculation plus a "why"). This is a gate: no coding until I've answered and you've graded them.
+  1. *Learn*: I learn the theory in a separate claude.ai Project chat. **Don't explain it here.**
+     Instead, give me a ready-to-paste prompt for that chat so it knows what to explain: the topic and
+     its place in the project, the scope (concepts, formulas, derivations), what I will implement,
+     the known results to test against, and anything I was shaky on before.
+  2. *Check*: the Project chat asks the check questions and ends with a handoff summary. This is a gate:
+     no coding until I've pasted the handoff here or filled in the note.
   3. *Note*: I write the topic up in my own words in `docs/math/NN-topic.md` (you leave prompts only).
   4. *Build*: the `TODO(human)` flow below.
   5. *Review*: tests, insight, `examiner` quiz, commit.
 - **Adaptive tutoring.** Calibrate how much you write to what I already know:
   - *Core numerics* (discretisation schemes, pricing formulas, estimators, solvers, calibration objective):
-    **I write them.** You set up the skeleton, explain the idea, and leave a single `TODO(human)` with
-    clear inputs/outputs and what to think about. Give hints in increasing order of detail only if I ask.
+    **I write them.** You set up the skeleton and leave a single `TODO(human)` with clear inputs/outputs
+    and what to think about. Give hints in increasing order of detail only if I ask.
   - *Plumbing* (I/O, plotting, CLI, CI, packaging, refactors, boilerplate tests): you may write it,
     but explain non-obvious choices in 1–3 lines.
   - If I've already implemented something similar successfully, you can take on more of the next one.
