@@ -14,6 +14,7 @@ description: Write today's learning-journal entry in docs/journal/ - what was bu
    - the human's answers **in their own words** (lightly edited),
    - what was built (files, tests, figures),
    - mistakes made and how they were fixed (this is the most valuable part),
+   - check questions answered 🟡/❌ and concepts to revisit (the next `/learn` recaps these),
    - next step (one line).
    Keep it short: max ~25 lines.
 4. Tick completed items in `docs/ROADMAP.md`.

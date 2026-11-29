@@ -12,6 +12,9 @@
 ## Mistakes and how I fixed them
 - …
 
+## Concepts to revisit (check questions I got 🟡/❌)
+- …
+
 ## Open questions
 - …
 
