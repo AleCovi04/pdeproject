@@ -18,7 +18,7 @@ Each item follows **Learn → Check → Note → Build → Review**: `/learn <to
 Key CV milestones: M1, M4, M6.
 
 ## Phase 0: SDEs & Monte Carlo
-- [ ] Setup: environment with `uv`, first commit, GitHub repo, CI green
+- [x] Setup: environment with `uv`, first commit, GitHub repo, CI green
 - [ ] Black–Scholes closed form: `bs_call`, `bs_put` + tests (reference values, put–call parity)
 - [ ] Derivation notes: `docs/math/00-black-scholes.md` (Itô's lemma → BS PDE → formula, sketch)
 - [ ] GBM exact simulation + plain MC pricer with standard error

@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Teach the background of a topic BEFORE any code is written - primer (intuition, parameters, model, key derivation, sanity checks), 2-3 gated check questions with grading, then prompts for the human's own notes in docs/math/. Use at the start of every roadmap item, whenever a new concept appears, or when the human says "I don't understand" / "I need background".
+description: Run the learn step BEFORE any code is written - write a ready-to-paste prompt for the claude.ai Project chat that teaches and checks the topic, then accept its handoff and create note prompts in docs/math/. Use at the start of every roadmap item, whenever a new concept appears, or when the human says "I don't understand" / "I need background".
 argument-hint: "<topic, e.g. black-scholes, monte-carlo, crank-nicolson>"
 ---
 
@@ -8,29 +8,30 @@ argument-hint: "<topic, e.g. black-scholes, monte-carlo, crank-nicolson>"
 
 Topic: $ARGUMENTS
 
-## 0. Calibrate depth
+The theory is taught in a separate claude.ai Project. **Don't explain the topic or ask check
+questions in this chat.**
+
+## 0. Gather context
 - Read `docs/math/` (is there already a note on this topic?) and the latest `docs/journal/` entry
   (look at "Concepts to revisit").
-- **New topic** → full primer (step 1).
-- **Already covered and understood** → 5-line recap, then go straight to the check questions (step 2).
-- **Previously shaky** → re-explain exactly the shaky part, then the check questions.
+- Read the roadmap item and the related code and tests in `src/` and `tests/`.
 
-## 1. Primer (in chat, English, math in LaTeX)
-Assume an applied-math MSc student: strong in calculus, linear algebra, probability and numerics, but
-**no finance background**. Use this structure, with short headings and no wall of text:
-1. **The problem**: what real question this answers and why anyone cares (one concrete example).
-2. **Objects & parameters**: a table with symbol, name, meaning and typical value.
-3. **The model / method**: the key equation(s).
-4. **Where the result comes from**: a sketch of the derivation (the key step, not every line).
-5. **How to read the result**: the intuition for each term.
-6. **Sanity checks**: limits, special cases and signs you can verify in your head.
-7. **Where it fits in the project**: which code and tests use it, and what it will be compared against.
+## 1. Write the prompt for the Project chat
+Give one fenced block to paste. The Project chat can't see the repository, so make it self-contained:
+1. **Topic** and where it fits in the project.
+2. **Scope**: the concepts, formulas and derivations to explain, and what to leave out.
+3. **Starting level**: what is already understood and what was shaky before.
+4. **What will be implemented**: inputs, outputs and function signatures.
+5. **Test targets**: the known results the code will be compared against.
+6. **Check**: ask for 2–3 questions (at least one hand calculation and one "why"), graded, then a
+   handoff summary when the human types "handoff".
 
-## 2. Check questions (gate)
-- Ask **2–3 questions**: at least one **hand calculation** with concrete numbers and one **"why"** question.
-  Then STOP and wait for the answers.
-- Grade each answer ✅ / 🟡 / ❌ with a 1–2 line explanation. Re-explain anything 🟡/❌ and, if needed,
-  ask one follow-up question.
+Then STOP and wait. If the topic is already covered, ask for a short recap instead of a full lesson.
+
+## 2. Gate
+- Passed when the human pastes the handoff here or has filled in the note in `docs/math/`.
+- If the handoff or note shows a mistake or a gap, point it out in a line or two and give a follow-up
+  prompt for the Project chat.
 - **No `TODO(human)` and no "your turn to implement" until the gate is passed.**
 
 ## 3. Notes (in the human's own words)
@@ -39,5 +40,5 @@ Assume an applied-math MSc student: strong in calculus, linear algebra, probabil
 - The human fills it in (now or before the PR). Offer the `math-reviewer` agent to check it.
 
 ## 4. Hand over to Build
-Summarise in one line what they now know, then continue with the normal `TODO(human)` flow
+State in one line what they are about to implement, then continue with the normal `TODO(human)` flow
 from the output style.
